@@ -1,0 +1,28 @@
+@page{size:A4 portrait;margin:0}
+.sheet{position:relative;width:210mm;height:296.95mm;overflow:hidden;break-after:page}
+.sheet:last-child{break-after:auto}
+.sheet svg{position:absolute;inset:0;width:100%;height:100%}
+.bleed,.motif{position:absolute;overflow:hidden}
+.bleed{width:67mm;height:95mm}
+.trim{position:absolute;overflow:hidden}
+.sheet .trim img{position:absolute;margin:0;max-width:none;width:106.56%;height:104.5%;left:-3.28%;top:-2.25%}
+.motif{width:42.05mm;height:40.05mm}
+.sheet .motif img{position:absolute;margin:0;max-width:none;width:183mm;height:268mm;left:-23mm;top:-25mm}
+.listPrint{font:11pt/1.45 system-ui;padding:14mm}
+.profile{break-inside:avoid;border-top:1px solid #aaa;margin-top:3mm;padding:2mm 0}
+.profile strong{font:bold 12pt Georgia;letter-spacing:0;color:black}
+.rulePic{display:block;width:100%;margin:12px auto}
+#settings input[type=color]{vertical-align:middle;padding:2px;height:34px;width:42px}
+#result.done{animation:appear .38s ease-out}
+@keyframes appear{from{opacity:.35;transform:translateY(7px)}}
+
+.printOptions{display:grid;grid-template-columns: minmax(265px,40%) 1fr;gap:18px}
+#options{font-size:14px;padding-top:12px}
+#options label{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+#options input,#options select{width:158px;padding:7px}
+#options input[type=checkbox]{width:auto}
+#preview{position:relative;overflow:hidden;background:#0d1414}
+#preview .sheet{position:absolute;top:0;left:50%;translate:-50% 0;transform-origin:center top;background:white}
+@media(max-width:670px){.printOptions{grid-template-columns:1fr}}
+@media print{#paper .sheet img{margin:0;break-inside:auto}#paper .trim img{width:106.56%}#paper .motif img{width:183mm}}
+
